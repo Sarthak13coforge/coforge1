@@ -1,0 +1,26 @@
+package com.coforge.Day_02_07_26_Prj;
+
+public class Square extends Shape{
+	
+	private double side;
+	 
+    // Non-Parameterized Constructor
+    public Square() {
+        this.side = 1;
+    }
+ 
+    // Parameterized Constructor
+    public Square(double side) {
+        this.side = side;
+    }
+ 
+    @Override
+    public void area() {
+        System.out.println("Area of Square = " + (side * side));
+    }
+ 
+    @Override
+    public void perimeter() {
+        System.out.println("Perimeter of Square = " + (4 * side));
+    }
+}
