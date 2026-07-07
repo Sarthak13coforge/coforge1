@@ -1,0 +1,10 @@
+package com.coforge;
+
+
+public class InvalidMarksException extends Exception {
+
+    public InvalidMarksException(String msg) {
+        super(msg);
+    }
+
+}
