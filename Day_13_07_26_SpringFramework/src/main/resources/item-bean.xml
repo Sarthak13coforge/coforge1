@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"> <!-- bean definitions here -->
+		
+<!-- 		<bean id="hello" name="hello" class="com.coforge.beans.Hello"> -->
+<!-- 		</bean> -->
+		
+<!-- 		<bean id="item" class="com.coforge.beans.Item">
+		sasme name as propertu
+			<constructor-arg name="id" value="123"></constructor-arg> 
+			<constructor-arg name="itemName" value="Panda"></constructor-arg>
+			<constructor-arg name="itemCost" value="9000000.00"></constructor-arg>
+		</bean>
+		
+		<bean id="item2" class="com.coforge.beans.Item">
+		sasme name as propertu
+			<constructor-arg name="id" value="113"></constructor-arg> 
+			<constructor-arg name="itemName" value="Red Panda"></constructor-arg>
+			<constructor-arg name="itemCost" value="8000.00"></constructor-arg>
+		</bean>
+ -->
+ 
+ 
+		<bean id="item" class="com.coforge.beans.Item">
+			<property name ="id" value="543"></property>
+			<property name="itemName" value="wow"></property>
+			<property name="itemCost" value="2131"></property>
+		</bean>
+
+</beans>

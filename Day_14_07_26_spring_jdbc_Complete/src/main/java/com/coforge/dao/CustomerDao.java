@@ -1,0 +1,56 @@
+package com.coforge.dao;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import com.coforge.entitire.Customer;
+
+@Repository
+
+// repository is the layer connect with the db
+
+public class CustomerDao {
+	
+	@Autowired
+	JdbcTemplate jdbcTemplate ;
+
+	public List<Customer> getAllCustomers() {
+		String query = "select * from customer";
+		
+		return jdbcTemplate.query(query, new BeanPropertyRowMapper(Customer.class));
+		
+	}
+	
+	public int addCustomer(Customer customer) {
+		String query= "insert into customer values (?,?,?)";
+		return jdbcTemplate.update(query,customer.getCid(),customer.getCname(),customer.getCity());
+	}
+	
+	public Customer getCustomerById(long cid) {
+		String query ="select * from customer where cid = ?";
+		
+		List<Customer> customers = jdbcTemplate.query(query, new BeanPropertyRowMapper(Customer.class),cid);
+		
+		if(customers.isEmpty()) {
+			return null;
+		}
+		return customers.get(0);
+	}
+	
+	public int updateCustomer(Customer customer) {
+		String query= "update customer set cName=? , city = ? where cid = ?";
+		
+		return jdbcTemplate.update(query,customer.getCname(),customer.getCity(),customer.getCid());
+	}
+	
+	public int deleteCustomer(long cid) {
+		String query ="delete from customer where cid =?";
+		return jdbcTemplate.update(query,cid);
+		
+	}
+
+}

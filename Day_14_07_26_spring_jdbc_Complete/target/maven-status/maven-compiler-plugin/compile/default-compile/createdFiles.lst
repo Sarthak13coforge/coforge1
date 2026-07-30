@@ -1,0 +1,5 @@
+com\coforge\controller\CustomerController.class
+com\coforge\dao\CustomerDao.class
+com\coforge\entitire\Customer.class
+com\coforge\config\AppConfig.class
+com\coforge\service\CustomerService.class
